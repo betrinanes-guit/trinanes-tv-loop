@@ -1,0 +1,23 @@
+TRINANES DIECAST GARAGE - VERSÃO COM SUA MÚSICA MP3
+
+IMPORTANTE:
+Coloque sua música na mesma pasta do index.html com o nome EXATO:
+
+music.mp3
+
+Estrutura correta:
+index.html
+logo.png
+music.mp3
+imagens/
+
+Depois:
+1. Abra index.html.
+2. Clique em START SHOWROOM.
+3. O som deve iniciar junto com as fotos.
+
+Se não tocar:
+- confirme se está escrito exatamente music.mp3
+- cuidado para não ficar music.mp3.mp3
+- aumente o volume do navegador/TV
+- teste primeiro no Chrome do notebook

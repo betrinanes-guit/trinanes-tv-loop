@@ -1,0 +1,20 @@
+TRINANES DIECAST GARAGE - VERSÃO TV ESTÁVEL
+
+Correções:
+- Carrega uma foto por vez para não travar Smart TV.
+- Fotos menores: 80vw x 76vh.
+- Mantém 218 imagens.
+- Mantém música ambiente music.wav.
+- Logo menor no canto esquerdo.
+
+Como usar:
+1. Extraia o ZIP.
+2. Abra index.html.
+3. Clique em START SHOWROOM.
+4. Aguarde alguns segundos.
+5. O contador deve aparecer no canto superior direito.
+
+Se aparecer só o logo:
+- teste primeiro no Chrome do notebook
+- confirme se a pasta imagens está junto do index.html
+- confirme se existem arquivos dentro da pasta imagens

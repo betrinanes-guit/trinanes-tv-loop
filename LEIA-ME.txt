@@ -1,0 +1,15 @@
+TRINANES DIECAST GARAGE - TV LOOP
+
+ALTERAÇÕES:
+1. Logo movido para o canto superior esquerdo.
+2. Fotos aumentadas para ocupar quase toda a tela.
+3. Música corrigida com tela START SHOWROOM.
+
+COMO TESTAR:
+1. Coloque sua música na pasta principal com o nome music.mp3.
+2. Abra index.html.
+3. Clique em START SHOWROOM.
+4. Se precisar, aperte F11.
+
+OBS:
+Smart TVs e navegadores bloqueiam som automático. Por isso é obrigatório clicar uma vez para liberar o áudio.

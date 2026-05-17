@@ -1,0 +1,11 @@
+VERSAO TV FIX
+
+Melhorias:
+- logo nao sobrepoe mais os minis
+- safe area para Roku TV
+- imagens menores e centralizadas
+- layout showroom premium
+- melhor adaptacao para televisores 24"
+
+Abrir:
+index.html

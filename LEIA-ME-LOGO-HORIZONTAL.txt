@@ -1,0 +1,24 @@
+TRINANES DIECAST GARAGE - LOGO HORIZONTAL PREMIUM
+
+Pacote corrigido em cima do projeto completo.
+
+Alteração:
+- Logo em formato horizontal premium:
+  escudo à esquerda + texto TRINANES DIECAST GARAGE à direita.
+- Mantém imagens, playlist e estrutura do pacote anterior.
+
+Estrutura esperada:
+index.html
+logo.png
+imagens/
+musicas/
+    track1.mp3
+    track2.mp3
+    track3.mp3
+    track4.mp3
+
+Como usar:
+1. Extraia o ZIP.
+2. Confirme se a pasta musicas tem track1.mp3 até track4.mp3.
+3. Abra index.html.
+4. Clique em START SHOWROOM.

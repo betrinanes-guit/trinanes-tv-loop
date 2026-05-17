@@ -1,0 +1,22 @@
+TRINANES DIECAST GARAGE - PLAYLIST AUTOMÁTICA
+
+Agora o sistema toca automaticamente:
+
+musicas/track1.mp3
+musicas/track2.mp3
+musicas/track3.mp3
+musicas/track4.mp3
+
+Estrutura correta:
+
+index.html
+logo.png
+
+imagens/
+musicas/
+    track1.mp3
+    track2.mp3
+    track3.mp3
+    track4.mp3
+
+Abra index.html e clique START SHOWROOM.

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRINANES DIECAST GARAGE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    cursor: none;
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background:
+        radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.98) 100%),
+        #000;
+}
+
+#stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 140px;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 30px;
+}
+
+#slide {
+    width: 72vw;
+    height: 62vh;
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity 1.2s ease-in-out;
+    filter: drop-shadow(0 0 28px rgba(255,255,255,0.10));
+}
+
+.logo-box {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    opacity: 0.96;
+    background: rgba(0,0,0,0.46);
+    padding: 14px 26px 14px 14px;
+    border-radius: 18px;
+    box-shadow: 0 0 42px rgba(255,255,255,0.06);
+}
+
+.logo-box img {
+    width: 150px;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 12px;
+    filter: drop-shadow(0 0 16px rgba(255,255,255,0.22));
+}
+
+.logo-text {
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 0 12px rgba(0,0,0,0.95);
+}
+
+
+.logo-text h1 {
+    margin: 0;
+    color: rgba(255,255,255,0.94);
+    font-size: 24px;
+    letter-spacing: 11px;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.logo-text p {
+    margin: 9px 0 0 0;
+    color: rgba(210,210,210,0.9);
+    font-size: 16px;
+    letter-spacing: 7px;
+    font-weight: 200;
+    line-height: 1.1;
+}
+
+.category {
+    position: fixed;
+    left: 30px;
+    bottom: 32px;
+    z-index: 20;
+    color: rgba(255,255,255,0.82);
+    font-size: 17px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 14px rgba(0,0,0,0.95);
+}
+
+.clock {
+    position: fixed;
+    right: 32px;
+    bottom: 30px;
+    color: rgba(255,255,255,0.62);
+    z-index: 20;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.counter {
+    position: fixed;
+    right: 32px;
+    top: 28px;
+    color: rgba(255,255,255,0.42);
+    z-index: 20;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.error {
+    position: fixed;
+    left: 30px;
+    top: 120px;
+    color: #ff7777;
+    background: rgba(0,0,0,0.75);
+    padding: 10px 14px;
+    border-radius: 10px;
+    z-index: 30;
+    font-size: 13px;
+    display: none;
+}
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background:
+        radial-gradient(circle at center, rgba(255,255,255,0.08), rgba(0,0,0,0.96) 65%),
+        #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+}
+
+.start-card {
+    padding: 38px 46px;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px;
+    background: rgba(0,0,0,0.45);
+    box-shadow: 0 0 60px rgba(255,255,255,0.08);
+}
+
+.start-card img {
+    width: 220px;
+    max-width: 70vw;
+    margin-bottom: 22px;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.22));
+}
+
+.start-title {
+    font-size: 26px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.start-subtitle {
+    font-size: 15px;
+    opacity: 0.72;
+    letter-spacing: 2px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+    <div id="stage">
+        <img id="slide" alt="Miniatura">
+    </div>
+
+    <div class="logo-box">
+        <img src="logo.png" alt="TRINANES DIECAST GARAGE">
+        <div class="logo-text">
+            <h1>TRINANES</h1>
+            <p>DIECAST GARAGE</p>
+        </div>
+    </div>
+
+    <div class="category" id="category">SHOWROOM EXPERIENCE</div>
+    <div class="clock" id="clock"></div>
+    <div class="counter" id="counter"></div>
+    <div class="error" id="errorBox"></div>
+
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <img src="logo.png" alt="TRINANES DIECAST GARAGE">
+            <div class="start-title">START SHOWROOM</div>
+            <div class="start-subtitle">clique para iniciar fotos e som</div>
+        </div>
+    </div>
+
+    <audio id="music" preload="auto"></audio>
+
+</div>
+
+<script>
+const imagens = [
+    "imagens/17.png",
+    "imagens/17_1.png",
+    "imagens/17_2.png",
+    "imagens/17_3.png",
+    "imagens/17_4.png",
+    "imagens/1979 GMC Sierra Classic 15.png",
+    "imagens/1979 GMC Sierra Classic 15_1.png",
+    "imagens/2019 Audi R8 Spyder.png",
+    "imagens/2019 Audi R8 Spyder_1.png",
+    "imagens/2019 Audi R8 Spyder_2.png",
+    "imagens/2019 Audi R8 Spyder_3.png",
+    "imagens/41.png",
+    "imagens/41_1.png",
+    "imagens/41_2.png",
+    "imagens/65.png",
+    "imagens/65_1.png",
+    "imagens/65_2.png",
+    "imagens/65_3.png",
+    "imagens/69 Copo Camaro.png",
+    "imagens/69 Copo Camaro_1.png",
+    "imagens/69 Copo Camaro_2.png",
+    "imagens/69 Copo Camaro_3.png",
+    "imagens/69 Copo Camaro_4.png",
+    "imagens/69 Copo Camaro_5.png",
+    "imagens/69 Ford Mustang Boss 302.png",
+    "imagens/72.png",
+    "imagens/72_1.png",
+    "imagens/72_2.png",
+    "imagens/72_3.png",
+    "imagens/99 Ford F-150 SVT Lightning.png",
+    "imagens/BWT Alpine F1 Team - A524.png",
+    "imagens/BWT Alpine F1 Team - A524_1.png",
+    "imagens/BWT Alpine F1 Team - A524_2.png",
+    "imagens/Bounce.png",
+    "imagens/Bounce_1.png",
+    "imagens/Cadillac.png",
+    "imagens/Cadillac_1.png",
+    "imagens/Cadillac_2.png",
+    "imagens/Custom 56 Ford Truck.png",
+    "imagens/Ferrari 12 Cilindri.png",
+    "imagens/Ferrari SF90 Stradale.png",
+    "imagens/Ferrari SF90 Stradale_1.png",
+    "imagens/Ferrari SF90 Stradale_2.png",
+    "imagens/Honda Odyssey.png",
+    "imagens/Honda Odyssey_1.png",
+    "imagens/Honda Odyssey_2.png",
+    "imagens/Honda Odyssey_3.png",
+    "imagens/Honda Odyssey_4.png",
+    "imagens/La Liebre.png",
+    "imagens/La Troca.png",
+    "imagens/La Troca_1.png",
+    "imagens/La Troca_2.png",
+    "imagens/La Troca_3.png",
+    "imagens/La Troca_4.png",
+    "imagens/Lancer.png",
+    "imagens/Lancer_1.png",
+    "imagens/Lancer_2.png",
+    "imagens/Lancer_3.png",
+    "imagens/McLaren Formula 1 Team (#4).png",
+    "imagens/McLaren Formula 1 Team (#4)_1.png",
+    "imagens/Mercedes-Benz 500 SEL_.png",
+    "imagens/Mercedes-Benz 500 SEL_1_.png",
+    "imagens/Mercedes-Benz 500 SEL_2_.png",
+    "imagens/Mercedes-Benz 500 SEL_3_.png",
+    "imagens/Mercedes-Benz 500 SEL_4_.png",
+    "imagens/Mercedes-Benz 500 SEL_5_.png",
+    "imagens/Mercedes-benz Cla Hw.png",
+    "imagens/Mercedes-benz Cla Hw_1.png",
+    "imagens/Mercedes-benz Cla Hw_2.png",
+    "imagens/Mercedes-benz Cla Hw_3.png",
+    "imagens/Mercedes-benz Cla Hw_4.png",
+    "imagens/Nissan Fairlady Z.png",
+    "imagens/Nissan Fairlady Z_1.png",
+    "imagens/Nissan S15 Silvia.png",
+    "imagens/Nissan S15 Silvia_1.png",
+    "imagens/Nissan S15 Silvia_2.png",
+    "imagens/Nissan S15 Silvia_3.png",
+    "imagens/Pass.png",
+    "imagens/Porsche 356A Outlaw.png",
+    "imagens/Porsche 356A Outlaw_1.png",
+    "imagens/Porsche 356A Outlaw_2.png",
+    "imagens/Porsche 356A Outlaw_3.png",
+    "imagens/Porsche 911 Carrera T.png",
+    "imagens/Porsche 911 Carrera T_1.png",
+    "imagens/Porsche 911 Turbo Cabriolet.png",
+    "imagens/Porsche 911 Turbo Cabriolet_1.png",
+    "imagens/Porsche 911 Turbo Cabriolet_2.png",
+    "imagens/Porsche 911 Turbo Cabriolet_3.png",
+    "imagens/Porsche 911 Turbo Cabriolet_4.png",
+    "imagens/Porsche 911 Turbo Cabriolet_5.png",
+    "imagens/Prius.png",
+    "imagens/Prius_1.png",
+    "imagens/Prius_2.png",
+    "imagens/TV Series Batmobile.png",
+    "imagens/TV Series Batmobile_1.png",
+    "imagens/TV Series Batmobile_2.png",
+    "imagens/TV Series Batmobile_3.png",
+    "imagens/TV Series Batmobile_4.png",
+    "imagens/Ultra Hots.png",
+    "imagens/Ultra Hots_1.png",
+    "imagens/Ultra Hots_2.png",
+    "imagens/VW.png",
+    "imagens/VW_1.png",
+    "imagens/VW_2.png",
+    "imagens/Visa Cash App RB F1 Team.png",
+    "imagens/Visa Cash App RB F1 Team_1.png",
+    "imagens/Visa Cash App RB F1 Team_2.png",
+    "imagens/Visa Cash App RB F1 Team_3.png",
+    "imagens/Visa Cash App RB F1 Team_4.png",
+    "imagens/Visa Cash App RB F1 Team_5.png",
+    "imagens/mini_31_1777687453.229756_Ford Mustang GTD.png",
+    "imagens/mini_31_1777687453.231311_Ford Mustang GTD_1.png",
+    "imagens/mini_31_1777687453.235626_Ford Mustang GTD_2.png",
+    "imagens/mini_31_1777687453.237485_Ford Mustang GTD_3.png",
+    "imagens/mini_32_1777687194.112529_Ferrari 365 GTB4 Competizione 2025.png",
+    "imagens/mini_32_1777687194.114472_Ferrari 365 GTB4 Competizione 2025_1.png",
+    "imagens/mini_32_1777687194.115931_Ferrari 365 GTB4 Competizione 2025_2.png",
+    "imagens/mini_32_1777687194.117343_Ferrari 365 GTB4 Competizione 2025_3.png",
+    "imagens/mini_33_1777686879.059335_Ferrary F40 Competizione.png",
+    "imagens/mini_33_1777686879.061629_Ferrary F40 Competizione_1.png",
+    "imagens/mini_33_1777686879.063428_Ferrary F40 Competizione_2.png",
+    "imagens/mini_33_1777686879.065076_Ferrary F40 Competizione_3.png",
+    "imagens/mini_33_1777686879.066958_Ferrary F40 Competizione_4.png",
+    "imagens/mini_33_1777686879.069561_Ferrary F40 Competizione_5.png",
+    "imagens/mini_33_1777686879.070802_Ferrary F40 Competizione_6.png",
+    "imagens/mini_33_1777686879.072106_Ferrary F40 Competizione_7.png",
+    "imagens/mini_34_1777686497.232624_MoneyGram Haas F1 Team (#31).png",
+    "imagens/mini_34_1777686497.234516_MoneyGram Haas F1 Team (#31)_1.png",
+    "imagens/mini_34_1777686497.23614_MoneyGram Haas F1 Team (#31)_2.png",
+    "imagens/mini_34_1777686497.240066_MoneyGram Haas F1 Team (#31)_3.png",
+    "imagens/mini_34_1777686497.242913_MoneyGram Haas F1 Team (#31)_4.png",
+    "imagens/mini_34_1777686497.244115_MoneyGram Haas F1 Team (#31)_5.png",
+    "imagens/mini_35_1777686066.160014_Kick Sauber F1 Team.png",
+    "imagens/mini_35_1777686066.161672_Kick Sauber F1 Team_1.png",
+    "imagens/mini_35_1777686066.162828_Kick Sauber F1 Team_2.png",
+    "imagens/mini_36_1777685668.961056_17 Pagani Huayra Roadster.png",
+    "imagens/mini_36_1777685668.96293_17 Pagani Huayra Roadster_1.png",
+    "imagens/mini_36_1777685668.964348_17 Pagani Huayra Roadster_2.png",
+    "imagens/mini_36_1777685668.965667_17 Pagani Huayra Roadster_3.png",
+    "imagens/mini_37_1777685419.812373_Volkswagen ID. Buzz.png",
+    "imagens/mini_37_1777685419.814357_Volkswagen ID. Buzz_1.png",
+    "imagens/mini_37_1777685419.816677_Volkswagen ID. Buzz_2.png",
+    "imagens/mini_37_1777685419.818111_Volkswagen ID. Buzz_3.png",
+    "imagens/mini_38_1777685161.225546_67 Camaro.png",
+    "imagens/mini_38_1777685161.227219_67 Camaro_1.png",
+    "imagens/mini_38_1777685161.229021_67 Camaro_2.png",
+    "imagens/mini_39_1777684967.822674_Ford RS200.png",
+    "imagens/mini_39_1777684967.827617_Ford RS200_1.png",
+    "imagens/mini_39_1777684967.829806_Ford RS200_2.png",
+    "imagens/mini_40_1777675822.832321_Aston Martin Vantage Gte.png",
+    "imagens/mini_40_1777675822.835433_Aston Martin Vantage Gte_1.png",
+    "imagens/mini_40_1777675822.843232_Aston Martin Vantage Gte_2.png",
+    "imagens/mini_40_1777675822.846771_Aston Martin Vantage Gte_3.png",
+    "imagens/mini_40_1777675822.849332_Aston Martin Vantage Gte_4.png",
+    "imagens/mini_40_1777675822.852848_Aston Martin Vantage Gte_5.png",
+    "imagens/mini_41_1777675495.823955_Austin Mini Cooper S.png",
+    "imagens/mini_41_1777675495.839531_Austin Mini Cooper S_1.png",
+    "imagens/mini_41_1777675495.841662_Austin Mini Cooper S_2.png",
+    "imagens/mini_42_1777675254.637731_65 Pontiac Bonneville.png",
+    "imagens/mini_42_1777675254.639433_65 Pontiac Bonneville_1.png",
+    "imagens/mini_42_1777675254.641059_65 Pontiac Bonneville_2.png",
+    "imagens/mini_42_1777675254.642326_65 Pontiac Bonneville_3.png",
+    "imagens/mini_42_1777675254.644138_65 Pontiac Bonneville_4.png",
+    "imagens/mini_43_1777674780.973654_Pagani Huayra.png",
+    "imagens/mini_43_1777674780.975604_Pagani Huayra_1.png",
+    "imagens/mini_43_1777674780.978195_Pagani Huayra_2.png",
+    "imagens/mini_43_1777674780.97958_Pagani Huayra_3.png",
+    "imagens/mini_43_1777674780.981132_Pagani Huayra_4.png",
+    "imagens/mini_44_1777674342.543251_Mercedes-Benz 300 SEL 6.8 AMG.png",
+    "imagens/mini_44_1777674342.545953_Mercedes-Benz 300 SEL 6.8 AMG_1.png",
+    "imagens/mini_44_1777674342.547514_Mercedes-Benz 300 SEL 6.8 AMG_2.png",
+    "imagens/mini_44_1777674342.549061_Mercedes-Benz 300 SEL 6.8 AMG_3.png",
+    "imagens/mini_44_1777674342.550605_Mercedes-Benz 300 SEL 6.8 AMG_4.png",
+    "imagens/mini_45_1777674008.981823_LB Nissan Skyline 2000GT-R LBWK.png",
+    "imagens/mini_45_1777674008.984033_LB Nissan Skyline 2000GT-R LBWK_1.png",
+    "imagens/mini_45_1777674008.986532_LB Nissan Skyline 2000GT-R LBWK_2.png",
+    "imagens/mini_45_1777674008.988326_LB Nissan Skyline 2000GT-R LBWK_3.png",
+    "imagens/mini_45_1777674008.990514_LB Nissan Skyline 2000GT-R LBWK_4.png",
+    "imagens/mini_46_1777673742.368708_07 Ford Mustang.png",
+    "imagens/mini_47_1777673608.510514_55 Chevy.png",
+    "imagens/mini_48_1777673419.149702_70 Dodge Hemi Challenger.png",
+    "imagens/mini_48_1777673419.151437_70 Dodge Hemi Challenger_1.png",
+    "imagens/mini_48_1777673419.153277_70 Dodge Hemi Challenger_2.png",
+    "imagens/mini_48_1777673419.154391_70 Dodge Hemi Challenger_3.png",
+    "imagens/mini_48_1777673419.158255_70 Dodge Hemi Challenger_4.png",
+    "imagens/mini_49_1777672360.679552_Nissan Skyline GT-R (BCNR33).png",
+    "imagens/mini_49_1777672360.684753_Nissan Skyline GT-R (BCNR33)_1.png",
+    "imagens/mini_49_1777672360.687656_Nissan Skyline GT-R (BCNR33)_2.png",
+    "imagens/mini_49_1777672360.690965_Nissan Skyline GT-R (BCNR33)_3.png",
+    "imagens/mini_50_1777672071.716597_1994 Honda Del Sol.png",
+    "imagens/mini_50_1777672071.718953_1994 Honda Del Sol_1.png",
+    "imagens/mini_50_1777672071.721759_1994 Honda Del Sol_2.png",
+    "imagens/mini_50_1777672071.723315_1994 Honda Del Sol_3.png",
+    "imagens/mini_50_1777672071.724521_1994 Honda Del Sol_4.png",
+    "imagens/mini_50_1777672071.726087_1994 Honda Del Sol_5.png",
+    "imagens/mini_51_1777668220.089446_Mercedes-Benz 300 SEL 6.8 AMG.png",
+    "imagens/mini_51_1777668220.091726_Mercedes-Benz 300 SEL 6.8 AMG_1.png",
+    "imagens/mini_51_1777668220.093232_Mercedes-Benz 300 SEL 6.8 AMG_2.png",
+    "imagens/mini_51_1777668220.094701_Mercedes-Benz 300 SEL 6.8 AMG_3.png",
+    "imagens/mini_51_1777668220.096086_Mercedes-Benz 300 SEL 6.8 AMG_4.png",
+    "imagens/mini_52_1777667958.012802_1978 Dodge Li’l Red Express Truck.png",
+    "imagens/mini_52_1777667958.01582_1978 Dodge Li’l Red Express Truck_1.png",
+    "imagens/mini_52_1777667958.019248_1978 Dodge Li’l Red Express Truck_2.png",
+    "imagens/mini_52_1777667958.020668_1978 Dodge Li’l Red Express Truck_3.png",
+    "imagens/mini_52_1777667958.022434_1978 Dodge Li’l Red Express Truck_4.png",
+    "imagens/mini_53_1777603430.36099_IMG_4675.jpeg",
+    "imagens/mini_53_1777603430.364082_IMG_4674.jpeg",
+    "imagens/mini_53_1777603430.367583_IMG_4676.jpeg",
+    "imagens/mini_53_1777603430.368809_IMG_4672.jpeg",
+    "imagens/mini_53_1777603430.370094_IMG_4677.jpeg",
+    "imagens/mini_54_1777601773.034229.jpeg",
+    "imagens/mini_54_1777601784.204626.jpeg",
+    "imagens/mini_54_1777601790.578544.jpeg",
+    "imagens/mini_54_1777601797.85484.jpeg",
+    "imagens/mini_54_1777602065.755306.jpeg",
+    "imagens/mini_54_1777602520.592814_IMG_4669.jpeg",
+    "imagens/mini_54_1777602520.594599_IMG_4670.jpeg",
+    "imagens/mini_54_1777602520.59649_IMG_4671.jpeg"
+];
+
+const slide = document.getElementById("slide");
+const category = document.getElementById("category");
+const counter = document.getElementById("counter");
+const music = document.getElementById("music");
+const startScreen = document.getElementById("startScreen");
+const errorBox = document.getElementById("errorBox");
+
+let atual = 0;
+let iniciado = false;
+
+const playlist = [
+    'musicas/track1.mp3',
+    'musicas/track2.mp3',
+    'musicas/track3.mp3',
+    'musicas/track4.mp3'
+];
+
+let musicaAtual = 0;
+
+function tocarMusica(index = 0) {
+    musicaAtual = index % playlist.length;
+    music.src = playlist[musicaAtual];
+    music.volume = 0.75;
+
+    music.play().catch(err => {
+        console.log('Erro ao tocar música:', err);
+    });
+}
+
+music.addEventListener('ended', () => {
+    musicaAtual = (musicaAtual + 1) % playlist.length;
+    tocarMusica(musicaAtual);
+});
+
+
+function nomeCategoria(nome) {
+    const n = nome.toLowerCase();
+
+    if (n.includes("ferrari") || n.includes("porsche") || n.includes("audi") || n.includes("mercedes") || n.includes("cadillac")) return "EUROPEAN PERFORMANCE";
+    if (n.includes("nissan") || n.includes("silvia") || n.includes("fairlady") || n.includes("honda") || n.includes("prius") || n.includes("lancer")) return "JDM / CYBERPUNK";
+    if (n.includes("gulf") || n.includes("troca") || n.includes("gmc") || n.includes("f-150") || n.includes("truck") || n.includes("vw")) return "LOWRIDER / TRUCKS";
+    if (n.includes("batmobile") || n.includes("batman")) return "HERO MOMENTS";
+
+    return "TRINANES COLLECTION";
+}
+
+function mostrarErro(msg) {
+    errorBox.style.display = "block";
+    errorBox.innerText = msg;
+}
+
+function atualizarContador() {
+    counter.innerText = (atual + 1) + " / " + imagens.length;
+}
+
+function carregarImagem(index) {
+    if (!imagens.length) {
+        mostrarErro("Nenhuma imagem encontrada na pasta imagens.");
+        return;
+    }
+
+    atual = index % imagens.length;
+
+    slide.style.opacity = 0;
+
+    setTimeout(() => {
+        slide.onload = function() {
+            slide.style.opacity = 1;
+        };
+
+        slide.onerror = function() {
+            mostrarErro("Não carregou: " + imagens[atual]);
+            atual = (atual + 1) % imagens.length;
+            carregarImagem(atual);
+        };
+
+        slide.src = imagens[atual];
+        category.innerText = nomeCategoria(imagens[atual]);
+        atualizarContador();
+    }, 650);
+}
+
+function proximaImagem() {
+    carregarImagem((atual + 1) % imagens.length);
+}
+
+function atualizarRelogio() {
+    const agora = new Date();
+    document.getElementById("clock").innerText = agora.toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+async function iniciarShowroom() {
+    if (iniciado) return;
+    iniciado = true;
+
+    startScreen.classList.add("hidden");
+    carregarImagem(0);
+
+    try {
+        music.muted = false;
+        tocarMusica(0);
+    } catch (e) {
+        console.log("Som bloqueado pela TV/navegador:", e);
+    }
+
+    try {
+        await document.documentElement.requestFullscreen();
+    } catch (e) {
+        console.log("Tela cheia não permitida:", e);
+    }
+
+    setInterval(proximaImagem, 8000);
+}
+
+startScreen.addEventListener("click", iniciarShowroom);
+document.body.addEventListener("keydown", iniciarShowroom);
+
+setInterval(atualizarRelogio, 1000);
+atualizarRelogio();
+atualizarContador();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+TRINANES DIECAST GARAGE - PACOTE DEFINITIVO
+
+Este pacote foi recriado lendo automaticamente as imagens reais da pasta imagens.
+
+Total de imagens encontradas: 218
+
+Como usar:
+1. Extraia o ZIP.
+2. Confirme se music.mp3 está na mesma pasta do index.html.
+3. Abra index.html.
+4. Clique em START SHOWROOM.
+5. O contador no canto superior direito deve mostrar 1 / 218.
